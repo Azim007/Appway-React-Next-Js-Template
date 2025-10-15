@@ -1,0 +1,78 @@
+import Link from "next/link";
+import Image from "next/image";
+import MobileMenu from "../MobileMenu";
+import Menu from "../Menu";
+
+// ✅ Define props type
+type Header11Props = {
+  scroll: boolean;
+  handleMobileMenu: () => void;
+};
+
+export default function Header11({ scroll, handleMobileMenu }: Header11Props) {
+  return (
+    <>
+      {/* main header */}
+      <header className={`main-header home-12 ${scroll ? "fixed-header" : ""}`}>
+        <div className="outer-container">
+          <div className="container">
+            <div className="main-box clearfix">
+              <div className="logo-box pull-left">
+                  <figure className="logo"><Link href="/"><Image src="/assets/images/logo-5.png" alt="Logo Image" width={198} height={51} priority /></Link></figure>
+              </div>
+              <div className="menu-area pull-right">
+                <div className="mobile-nav-toggler" onClick={handleMobileMenu}>
+                  <i className="icon-bar"></i>
+                  <i className="icon-bar"></i>
+                  <i className="icon-bar"></i>
+                </div>
+
+                <nav className="main-menu navbar-expand-md navbar-light clearfix">
+                  <div
+                    className="collapse navbar-collapse show clearfix"
+                    id="navbarSupportedContent"
+                  >
+                    <Menu/>
+                  </div>
+                </nav>
+                <div className="btn-box"><Link href="/hr-management">Started Now</Link></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* sticky header */}
+        <div className={`sticky-header ${scroll ? "animated slideInDown" : ""}`}>
+          <div className="container">
+              <div className="logo-box">
+                  <figure className="logo"><Link href="/"><Image src="/assets/images/small-logo.png" alt="Logo Image" width={180} height={45} priority /></Link></figure>
+              </div>
+              <div className="menu-area">
+                <div className="mobile-nav-toggler" onClick={handleMobileMenu}>
+                  <i className="icon-bar"></i>
+                  <i className="icon-bar"></i>
+                  <i className="icon-bar"></i>
+                </div>
+
+                <nav className="main-menu navbar-expand-md navbar-light clearfix">
+                  <div
+                    className="collapse navbar-collapse show clearfix"
+                    id="navbarSupportedContent"
+                  >
+                    <Menu/>
+                  </div>
+                </nav>
+              </div>
+          </div>
+        </div>
+
+        {/* ✅ Fixed MobileMenu props */}
+        <MobileMenu
+          isSidebar={false}
+          handleMobileMenu={handleMobileMenu}
+          handleSidebar={() => {}}
+        />
+      </header>
+    </>
+  );
+}
